@@ -1,0 +1,6 @@
+*.bin
+obj/
+gen/
+log/
+*.o
+.DS_Store
