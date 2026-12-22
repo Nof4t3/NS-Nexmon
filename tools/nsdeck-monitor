@@ -100,8 +100,17 @@ do_on(){
 
   ip link set "$IFACE" up 2>/dev/null
   nexutil -I"$IFACE" -m2 >/dev/null 2>&1 || nexutil -I"$IFACE" -m2
-  iw dev "$IFACE" set channel "$chan" 2>/dev/null \
-    || iw dev "$IFACE" set channel "$chan" HT20 2>/dev/null
+  # Channel set via nexutil -k: `iw dev set channel` fails silently on this FullMAC
+  # driver (channel stayed stuck at 1). `nexutil -k` works on 2.4 AND 5 GHz (e.g.
+  # -k36 -> chanspec 0xd024). ⚠️ some high 5 GHz channels (149-161) are misparsed by
+  # this build (6 GHz chanspec) and break monitor mode.
+  nexutil -I"$IFACE" -k"$chan" >/dev/null 2>&1
+  local cs; cs="$(nexutil -I"$IFACE" -k 2>/dev/null)"
+  case "$cs" in
+    *6g*|*invalid*|"")
+      echo "   ⚠️ channel '$chan' not set correctly ($cs) — this build misparses some 5 GHz channels."
+      echo "      Use a 2.4 GHz channel (1-13) or a 20 MHz 5 GHz channel (36/40/44/48)." ;;
+  esac
   echo "monitor" > "$STATE"
 
   echo ">> État :"

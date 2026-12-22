@@ -63,6 +63,8 @@ Injection goes through the firmware ioctl **`NEX_INJECT_FRAME` (408)** driven by
 > ⚠️ **This chip does not capture its own TX** in monitor mode. Verify injection with a
 > **third‑party sniffer** (another card in monitor, the Mac's Wireless Diagnostics on the
 > right channel, a phone). An AP that stays silent means RF range — not a broken injector.
+> Even without a third‑party sniffer, injection can be verified **on the board alone** via an
+> auth round‑trip (`tools/inject_verify.py`) — see [`docs/injection-nexmon.md`](docs/injection-nexmon.md).
 
 ### Ethics & license
 For **authorized** security research, education and interoperability on **your own**
@@ -112,6 +114,8 @@ Die Injection läuft über den Firmware‑ioctl **`NEX_INJECT_FRAME` (408)**, ge
 > ⚠️ **Dieser Chip fängt sein eigenes TX nicht ein** im Monitor‑Modus. Injection mit einem
 > **Fremd‑Sniffer** prüfen (weitere Karte im Monitor, macOS Wireless Diagnostics auf dem
 > richtigen Kanal, ein Smartphone). Ein stummer AP = RF‑Reichweite, kein Defekt.
+> Auch ohne Fremd‑Sniffer lässt sich Injection **allein auf dem Board** per Auth‑Round‑Trip
+> prüfen (`tools/inject_verify.py`) — siehe [`docs/injection-nexmon.md`](docs/injection-nexmon.md).
 
 ### Ethik & Lizenz
 Nur für **autorisierte** Sicherheitsforschung, Lehre und Interoperabilität an **eigener**
@@ -159,6 +163,8 @@ L'injection passe par l'ioctl firmware **`NEX_INJECT_FRAME` (408)** piloté par 
 > ⚠️ **Cette puce ne capture pas son propre TX** en moniteur. Vérifier l'injection avec un
 > **sniffer tiers** (autre carte en moniteur, Diagnostic sans fil du Mac sur le bon canal,
 > un téléphone). Un AP muet = portée RF, pas un défaut d'injection.
+> Même sans sniffer tiers, l'injection se vérifie **sur la carte seule** par un round‑trip
+> d'auth (`tools/inject_verify.py`) — voir [`docs/injection-nexmon.md`](docs/injection-nexmon.md).
 
 ### Éthique & licence
 Uniquement pour la recherche en sécurité **autorisée**, l'enseignement et
