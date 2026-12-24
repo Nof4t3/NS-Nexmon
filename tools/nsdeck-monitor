@@ -148,15 +148,19 @@ do_off(){
   for i in $(seq 1 6); do
     sleep 3
     nmcli dev wifi rescan 2>/dev/null
-    if nmcli -w 15 con up "$WIFI_CON" >/dev/null 2>&1; then ok=1; break; fi
+    # 1) SSID-agnostic reconnect: NM re-activates the best known profile for
+    #    the interface (no need to name the network).
+    if nmcli -w 15 dev connect "$IFACE" >/dev/null 2>&1; then ok=1; break; fi
+    # 2) fallback: named profile, only if explicitly provided.
+    if [ -n "${NSDECK_WIFI:-}" ] && nmcli -w 15 con up "$WIFI_CON" >/dev/null 2>&1; then ok=1; break; fi
   done
   if [ "$ok" = 1 ]; then
     echo ">> Wi-Fi reconnecté :"; nmcli -t -f NAME,DEVICE,STATE con show --active 2>/dev/null | grep "$IFACE" | sed 's/^/   /'
     ip -4 -o addr show "$IFACE" 2>/dev/null | awk '{print "   IP: "$4}'
   else
-    echo "!! Reconnexion auto au profil '$WIFI_CON' non confirmée."
+    echo "!! Reconnexion auto non confirmée."
     echo "   NetworkManager va retenter (autoconnect). Sinon :"
-    echo "     sudo nmcli dev wifi connect $WIFI_CON"
+    echo "     sudo nmcli dev connect $IFACE"
     echo "   ou un reboot (redémarre toujours en stock avec Wi-Fi)."
   fi
 }
